@@ -39,7 +39,7 @@ export default function Navbar() {
             href={personal.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="nb-btn bg-[#0A0A0A] text-[#bdbdbd] px-4 py-1.5 text-sm ml-4"
+            className="nb-btn bg-[#0A0A0A] text-[#f2f2f2] px-4 py-1.5 text-sm ml-4"
           >
             Resume ↗
           </a>

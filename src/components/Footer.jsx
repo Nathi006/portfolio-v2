@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="bg-[#0A0A0A] border-t-[2.5px] border-[#0A0A0A] py-8">
       <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
         <p className="font-mono text-xs text-[#FAFAFA] opacity-50">
-          © {new Date().getFullYear()} {personal.name}. Built with React + Vite + Tailwind.
+          © {new Date().getFullYear()} {personal.name}. 
         </p>
         <div className="flex gap-4">
           <a

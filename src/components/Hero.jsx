@@ -4,7 +4,7 @@ import { personal, skills } from "../data/portfolio";
 function Marquee() {
   const doubled = [...skills, ...skills]; // duplicate for seamless loop
   return (
-    <div className="overflow-hidden border-t-[2.5px] border-b-[2.5px] border-[#0A0A0A] bg-[#FF3EA5] py-2 mt-10">
+    <div className="overflow-hidden border-t-[2.5px] border-b-[2.5px] border-[#0A0A0A] bg-[#5500ff] py-2 mt-10">
       <div className="marquee-track">
         {doubled.map((s, i) => (
           <span key={i} className="font-mono font-bold text-white text-sm flex items-center gap-3">
@@ -28,7 +28,6 @@ export default function Hero() {
           {/* Left: text */}
           <div className="flex-1">
             {/* eyebrow */}
-            <span className="section-label mb-6 block">Available for work</span>
 
             <h1 className="font-mono font-bold text-5xl md:text-7xl leading-none tracking-tight mb-4">
               {personal.name.split(" ").map((word, i) => (
@@ -37,7 +36,7 @@ export default function Hero() {
                     <span className="relative inline-block">
                       <span className="relative z-10">{word}</span>
                       <span
-                        className="absolute bottom-1 left-0 w-full h-4 bg-[#FFE500] -z-0"
+                        className="absolute bottom-1 left-0 w-full h-4 bg-[#0f0fc8] -z-0"
                         aria-hidden
                       />
                     </span>
@@ -57,7 +56,7 @@ export default function Hero() {
 
             {/* CTA buttons */}
             <div className="flex flex-wrap gap-4 mt-8">
-              <a href="#projects" className="nb-btn bg-[#FFE500] px-6 py-3 text-sm">
+              <a href="#projects" className="nb-btn bg-[#5500ff] px-6 py-3 text-sm">
                 See my work ↓
               </a>
               <a href="#contact" className="nb-btn bg-[#0A0A0A] text-[#FAFAFA] px-6 py-3 text-sm">
