@@ -1,108 +1,62 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
-
 @import "tailwindcss";
 
+/*
+ * Font: San Francisco on Apple devices (via -apple-system), Inter everywhere
+ * else (loaded in index.html), then the platform UI font as a last resort.
+ */
 @theme {
-  --color-nb-yellow: #FFE500;
-  --color-nb-black: #0A0A0A;
-  --color-nb-white: #FAFAFA;
-  --color-nb-pink: #FF3EA5;
-  --color-nb-blue: #3B82F6;
-  --color-nb-green: #00D26A;
-  --color-nb-orange: #FF6B35;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Inter", "Segoe UI", system-ui, sans-serif;
 
-  --font-sans: 'Space Grotesk', sans-serif;
-  --font-mono: 'Space Mono', monospace;
-
-  --shadow-nb: 4px 4px 0px #0A0A0A;
-  --shadow-nb-lg: 6px 6px 0px #0A0A0A;
-  --shadow-nb-xl: 8px 8px 0px #0A0A0A;
+  --color-ink: #1d1d1f;
+  --color-ink-2: #424245;
+  --color-muted: #6e6e73;
+  --color-line: #d2d2d7;
+  --color-hairline: #e8e8ed;
+  --color-surface: #f5f5f7;
+  --color-accent: #0071e3;
+  --color-accent-hover: #0077ed;
 }
 
-* {
-  box-sizing: border-box;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
 }
 
 body {
-  font-family: 'Space Grotesk', sans-serif;
-  background-color: #FAFAFA;
-  color: #0A0A0A;
+  font-family: var(--font-sans);
+  background: #ffffff;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* Neobrutalism utility classes */
-.nb-card {
-  border: 2.5px solid #0A0A0A;
-  box-shadow: 4px 4px 0px #0A0A0A;
-  background: #FAFAFA;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+::selection {
+  background: rgb(0 113 227 / 0.18);
 }
 
-.nb-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #0A0A0A;
+/* Fade-up on scroll, driven by <Reveal> */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nb-btn {
-  border: 2.5px solid #0A0A0A;
-  box-shadow: 4px 4px 0px #0A0A0A;
-  font-family: 'Space Mono', monospace;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-  display: inline-block;
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
-.nb-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #0A0A0A;
-}
-
-.nb-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #0A0A0A;
-}
-
-.nb-tag {
-  border: 2px solid #0A0A0A;
-  font-family: 'Space Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 2px 10px;
-  display: inline-block;
-}
-
-.nb-input {
-  border: 2.5px solid #0A0A0A;
-  box-shadow: 3px 3px 0px #0A0A0A;
-  font-family: 'Space Grotesk', sans-serif;
-  outline: none;
-  background: white;
-  transition: box-shadow 0.1s;
-}
-
-.nb-input:focus {
-  box-shadow: 5px 5px 0px #0A0A0A;
-}
-
-.marquee-track {
-  display: flex;
-  gap: 2rem;
-  animation: marquee 20s linear infinite;
-  white-space: nowrap;
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.section-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  border-bottom: 2px solid #0A0A0A;
-  padding-bottom: 4px;
-  display: inline-block;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

@@ -1,91 +1,128 @@
-import { projects } from "../data/portfolio";
+import { projects, otherProjects } from "../data/portfolio";
+import { ArrowUpRightIcon, GitHubIcon } from "./Icons";
+import Reveal from "./Reveal";
+import Section from "./Section";
 
-function ProjectCard({ project }) {
+function LinkButton({ href, primary, children }) {
   return (
-    <div
-      className="nb-card flex flex-col overflow-hidden"
-      style={{ borderColor: "#0A0A0A" }}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+        primary
+          ? "bg-accent text-white hover:bg-accent-hover"
+          : "border border-line bg-white text-ink hover:border-ink-2"
+      }`}
     >
-      {/* Coloured header band */}
-      <div
-        className="h-3 w-full border-b-[2.5px] border-[#0A0A0A]"
-        style={{ background: project.color }}
-      />
+      {children}
+    </a>
+  );
+}
 
-      <div className="p-6 flex flex-col flex-1">
-        {/* Year pill */}
-        <span className="font-mono text-xs font-bold text-[#0A0A0A] opacity-50 mb-2">
-          {project.year}
-        </span>
+function FeaturedProject({ project, index }) {
+  return (
+    <Reveal delay={index * 80}>
+      <article className="rounded-3xl bg-surface p-7 md:p-10">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span className="font-semibold text-accent">{project.subtitle}</span>
+          <span className="text-line" aria-hidden>
+            •
+          </span>
+          <span className="text-muted">{project.context}</span>
+        </div>
 
-        <h3 className="font-mono font-bold text-xl mb-2">{project.title}</h3>
-        <p className="font-sans text-sm text-[#3a3a3a] leading-relaxed flex-1">
-          {project.description}
-        </p>
+        <h3 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">{project.title}</h3>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-2">{project.summary}</p>
 
-        {/* Tags */}
-        <div className="flex flex-wrap gap-1.5 mt-4">
-          {project.tags.map((t) => (
-            <span
-              key={t}
-              className="nb-tag"
-              style={{ background: project.color }}
-            >
-              {t}
-            </span>
+        <dl className="mt-8 grid gap-6 border-t border-hairline pt-8 md:grid-cols-2 md:gap-10">
+          {project.details.map((d) => (
+            <div key={d.label}>
+              <dt className="text-sm font-semibold">{d.label}</dt>
+              <dd className="mt-2 text-[15px] leading-relaxed text-muted">{d.text}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
 
-        {/* Links */}
-        <div className="flex gap-3 mt-5">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nb-btn bg-[#0A0A0A] text-[#FAFAFA] px-4 py-1.5 text-xs"
-            >
-              GitHub ↗
-            </a>
-          )}
-          {project.live && (
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nb-btn px-4 py-1.5 text-xs"
-              style={{ background: project.color }}
-            >
-              Live ↗
-            </a>
+        <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
+            {project.stack.map((t) => (
+              <li
+                key={t}
+                className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-ink-2 ring-1 ring-black/5"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
+
+          {(project.live || project.github) && (
+            <div className="flex shrink-0 gap-2">
+              {project.live && (
+                <LinkButton href={project.live} primary>
+                  Live site <ArrowUpRightIcon />
+                </LinkButton>
+              )}
+              {project.github && (
+                <LinkButton href={project.github}>
+                  <GitHubIcon className="size-4" /> Code
+                </LinkButton>
+              )}
+            </div>
           )}
         </div>
-      </div>
-    </div>
+      </article>
+    </Reveal>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20 bg-[#0A0A0A]">
-      <div className="max-w-6xl mx-auto px-6">
-        <span
-          className="section-label mb-10 block"
-          style={{ color: "#FFE500", borderColor: "#FFE500" }}
-        >
-          Selected work
-        </span>
-
-        <h2 className="font-mono font-bold text-4xl text-[#FAFAFA] mb-10">
-          Things I've built.
-        </h2>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
-          {projects.map((p) => (
-            <ProjectCard key={p.id} project={p} />
-          ))}
-        </div>
+    <Section
+      id="projects"
+      eyebrow="Projects"
+      title="Things I've built."
+      intro="Full-stack applications built in agile teams, from database schema to deployed front end."
+    >
+      <div className="space-y-6">
+        {projects.map((p, i) => (
+          <FeaturedProject key={p.id} project={p} index={i} />
+        ))}
       </div>
-    </section>
+
+      <Reveal className="mt-20">
+        <h3 className="text-xl font-semibold tracking-tight">More projects</h3>
+      </Reveal>
+      <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
+        {otherProjects.map((p, i) => (
+          <Reveal as="li" key={p.title} delay={i * 60}>
+            <a
+              href={p.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-3 py-6 md:flex-row md:items-start md:gap-10"
+            >
+              <span className="text-sm text-muted md:w-16 md:pt-0.5">{p.year}</span>
+              <span className="flex-1">
+                <span className="flex items-center gap-1.5 text-lg font-semibold tracking-tight group-hover:text-accent">
+                  {p.title}
+                  <ArrowUpRightIcon className="size-4 opacity-0 transition-opacity group-hover:opacity-100" />
+                </span>
+                <span className="mt-1 block max-w-2xl text-[15px] leading-relaxed text-muted">
+                  {p.description}
+                </span>
+              </span>
+              <span className="flex flex-wrap gap-2 md:max-w-56 md:justify-end">
+                {p.tags.map((t) => (
+                  <span key={t} className="rounded-full bg-surface px-3 py-1 text-xs text-ink-2">
+                    {t}
+                  </span>
+                ))}
+              </span>
+            </a>
+          </Reveal>
+        ))}
+      </ul>
+    </Section>
   );
 }

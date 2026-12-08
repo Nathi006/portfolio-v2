@@ -1,66 +1,41 @@
-import { personal, skills, education } from "../data/portfolio";
+import { personal, education } from "../data/portfolio";
+import Reveal from "./Reveal";
+import Section from "./Section";
 
 export default function About() {
   return (
-    <section id="about" className="py-20 bg-[#FAFAFA]">
-      <div className="max-w-6xl mx-auto px-6">
-        <span className="section-label mb-10 block">About me</span>
-
-        <div className="grid md:grid-cols-2 gap-10">
-          {/* Bio card */}
-          <div
-            className="nb-card p-8"
-            style={{ background: "#FFE500" }}
-          >
-            <h2 className="font-mono font-bold text-3xl mb-4 leading-tight">
-              Hey, I'm {personal.name.split(" ")[0]}.
-            </h2>
-            <p className="font-sans text-base leading-relaxed mb-4">
-              {personal.bio}
-            </p>
-            <p className="font-mono text-sm font-bold">
-              📍 {personal.location}
-            </p>
+    <Section id="about" eyebrow="About" title="Software that solves real problems." className="bg-surface">
+      <div className="grid gap-10 md:grid-cols-5 md:gap-14">
+        <Reveal className="md:col-span-3">
+          <div className="space-y-5 text-lg leading-relaxed text-ink-2 md:text-xl">
+            {personal.bio.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
+        </Reveal>
 
-          {/* Skills grid */}
-          <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-widest mb-4 opacity-60">
-              Tech I work with
+        <Reveal delay={100} className="md:col-span-2">
+          <div className="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-black/5">
+            <p className="text-xs font-semibold tracking-wide text-muted uppercase">Education</p>
+            <h3 className="mt-3 text-lg leading-snug font-semibold tracking-tight">
+              {education.degree}
+            </h3>
+            <p className="mt-1 text-[15px] text-ink-2">{education.school}</p>
+            <p className="mt-1 text-sm text-muted">{education.period}</p>
+
+            <p className="mt-6 text-xs font-semibold tracking-wide text-muted uppercase">
+              Relevant coursework
             </p>
-            <div className="flex flex-wrap gap-2">
-              {skills.map((s) => (
-                <span
-                  key={s.name}
-                  className="nb-tag"
-                  style={{ background: s.color }}
-                >
-                  {s.name}
-                </span>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {education.coursework.map((c) => (
+                <li key={c} className="rounded-full bg-surface px-3 py-1 text-[13px] text-ink-2">
+                  {c}
+                </li>
               ))}
-            </div>
-
-            {/* Education */}
-            <div className="mt-8">
-              <p className="font-mono text-xs font-bold uppercase tracking-widest mb-4 opacity-60">
-                Education
-              </p>
-              {education.map((e, i) => (
-                <div key={i} className="nb-card p-5 mb-3">
-                  <p className="font-mono font-bold text-sm">{e.degree}</p>
-                  <p className="font-sans text-sm text-[#3a3a3a]">{e.school}</p>
-                  <p className="font-mono text-xs font-bold mt-1 text-[#FF3EA5]">
-                    {e.period}
-                  </p>
-                  {e.note && (
-                    <p className="font-sans text-xs mt-2 opacity-70">{e.note}</p>
-                  )}
-                </div>
-              ))}
-            </div>
+            </ul>
           </div>
-        </div>
+        </Reveal>
       </div>
-    </section>
+    </Section>
   );
 }

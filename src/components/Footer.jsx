@@ -1,36 +1,31 @@
 import { personal } from "../data/portfolio";
 
 export default function Footer() {
+  const links = [
+    { label: "GitHub", href: personal.github, external: true },
+    { label: "LinkedIn", href: personal.linkedin, external: true },
+    { label: "Email", href: `mailto:${personal.email}` },
+    { label: "Resume", href: personal.resumeUrl, external: true },
+  ];
+
   return (
-    <footer className="bg-[#0A0A0A] border-t-[2.5px] border-[#0A0A0A] py-8">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="font-mono text-xs text-[#FAFAFA] opacity-50">
-          © {new Date().getFullYear()} {personal.name}. 
+    <footer className="border-t border-hairline bg-surface">
+      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-8 text-xs text-muted md:flex-row md:items-center md:justify-between">
+        <p>
+          © {new Date().getFullYear()} {personal.name}. {personal.location}.
         </p>
-        <div className="flex gap-4">
-          <a
-            href={personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-xs text-[#FAFAFA] opacity-50 hover:opacity-100 hover:text-[#FFE500] transition-colors"
-          >
-            GitHub
-          </a>
-          <a
-            href={personal.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-xs text-[#FAFAFA] opacity-50 hover:opacity-100 hover:text-[#FFE500] transition-colors"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={`mailto:${personal.email}`}
-            className="font-mono text-xs text-[#FAFAFA] opacity-50 hover:opacity-100 hover:text-[#FFE500] transition-colors"
-          >
-            Email
-          </a>
-        </div>
+        <nav className="flex gap-6" aria-label="Footer">
+          {links.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="transition-colors hover:text-ink"
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
   );

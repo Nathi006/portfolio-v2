@@ -1,99 +1,153 @@
+import profile from "../assets/profile2.jpg";
 
-import profile from "../assets/profile2.jpg"
 export const personal = {
   name: "Nkosinathi Khumalo",
-  role: "Aspiring Software Developer",
-  tagline: null,
-  bio: "I am a 3rd Year Computer Science student at the University of the Witwatersrand (WITS). I am a student with an interest in building practical and user centerd software solutions. I am a disciplined individual seeking to contribute my skills in a professional environment while continuing and learning to grow.",
-  location: "Johannesburg, ZA",
+  role: "Software Engineering & Full-Stack Development",
+  headline:
+    "Final-year Computer Science student at Wits, building practical, user-focused full-stack applications.",
+  bio: [
+    "I'm a final-year Computer Science student at the University of the Witwatersrand with a passion for software engineering and full-stack development.",
+    "I enjoy building practical, user-focused applications and working in collaborative, agile teams, from designing a REST API and its data model to shipping the React front end that sits on top of it.",
+  ],
+  status: "Open to graduate & junior developer roles",
+  location: "Johannesburg, South Africa",
   email: "khumalogiven08@gmail.com",
   github: "https://github.com/Nathi006",
   linkedin: "https://www.linkedin.com/in/nkosinathi-khumalo06",
-  resumeUrl: "#", // link to your CV PDF
-  avatar: profile,   
+  resumeUrl: "/Nkosinathi_Khumalo_CV.pdf",
+  avatar: profile,
 };
 
-export const skills = [
-  // Tech stack
-  { name: "Javascript", color: "#FFE500" },
-  { name: "Python", color: "#FF6B35" },
-  { name: "C / C++", color: "#FF3EA5" },
-  { name: "Java", color: "#FFE500" },
-  { name: "PostgreSQL", color: "#3B82F6" },
-  { name: "HTML & CSS", color: "#00D26A" },
-  { name: "Git", color: "#FF6B35" },
-  { name: "Figma", color: "#00D26A" },
-
-
-];
+export const education = {
+  degree: "BSc Computer Science and Computational Applications",
+  school: "University of the Witwatersrand",
+  period: "Feb 2024 – Dec 2026",
+  coursework: [
+    "Software Design",
+    "Mobile Computing",
+    "Advanced Analysis of Algorithms",
+    "Parallel Computing",
+    "Machine Learning",
+    "Computer Graphics & Visualisation",
+    "Data Structures and Algorithms",
+  ],
+};
 
 export const projects = [
   {
-    id: 1,
-    title: "Uni Square",
-    description:
-      "I have collaborated in a team to create a platform that connects students for buying, selling, and trading items on campus. This was developed using Agile methodologies and structured development practices",
-    tags: ["React", "Node.js", "PostgreSQL (via Supabase)"],
-    color: "#FFE500",    // card accent colour
+    id: "toodle",
+    title: "Toodle",
+    subtitle: "Tutor Management System",
+    context: "5-person Scrum team",
+    summary:
+      "A full-stack platform that replaces a Wits school's manual tutoring admin: form applications with hand-checked marks, spreadsheet attendance, emailed excusals and manual timesheet sign-off.",
+    details: [
+      {
+        label: "Back end",
+        text: "Express.js 5 REST API on PostgreSQL 16 (Neon) via Prisma ORM, Zod request validation, Auth0 role-based access control for organiser, tutor and student roles, and transactional email via Resend.",
+      },
+      {
+        label: "Front end & delivery",
+        text: "React 19, Vite and Tailwind CSS v4. Client deployed on Vercel, API on Render and docs on Cloudflare Pages.",
+      },
+    ],
+    stack: ["React", "Express.js", "PostgreSQL", "Prisma", "Auth0", "Zod", "Tailwind CSS"],
+    github: null,
+    live: null,
+  },
+  {
+    id: "unisquare",
+    title: "UniSquare",
+    subtitle: "Campus Marketplace",
+    context: "Agile team project",
+    summary:
+      "A peer-to-peer platform for university students to buy, sell and trade items, with student sign-in, listings (images, category, condition, price, sale or trade), in-app messaging and ratings.",
+    details: [
+      {
+        label: "Back end",
+        text: "Node.js and Express.js 5 REST API backed by Supabase, with Jest and Supertest API tests and GitHub Actions CI running ESLint, tests and Codecov coverage on every merge.",
+      },
+      {
+        label: "Front end & delivery",
+        text: "React 19, Vite, Tailwind CSS v4 and React Router, tested with Jest and React Testing Library. Deployed on Azure Static Web Apps.",
+      },
+    ],
+    stack: ["React", "Express.js", "Supabase", "Jest", "GitHub Actions", "Azure"],
     github: "https://github.com/Dev-astators/campus-marketplace",
     live: "https://nice-water-0d3098403.1.azurestaticapps.net/",
-    year: "2026",
   },
+];
+
+export const otherProjects = [
   {
-    id: 2,
-    title: "Shop Mate",
+    title: "ShopMate",
     description:
-      "Shopmate is an Android mobile application designed to bridge the gap between the elderly/disabled and volunteers willing to assist them. The app allows volunteers to do shopping for vulnerable people who cannot be out shopping by themselves. ",
-    tags: ["Java", "Android Studio","Figma"],
-    color: "#FF3EA5",
-    github: "https://github.com/Nathi006/Shop-Mate",
-    live: null,
-    year: "2025",
-  },
-  {
-    id: 3,
-    title: "Care Connect",
-    description:
-      "An Adapt IT hackathon project. CareConnect is a donation matching platform that connects donors with people in need. The platform helps people donate essential items or request donations and an intelligent matching system ensures that donations reach those in need.I contributed to designing and building the frontend layout of the application with a team of devs.",
+      "An Android app that connects elderly and disabled people with volunteers who do their shopping for them.",
     tags: ["Java", "Android Studio", "Figma"],
-    color: "#00D26A",
-    github: "https://github.com/Nathi006/CareConnect",
-    live: null,
+    github: "https://github.com/Nathi006/Shop-Mate",
     year: "2025",
   },
-
-
+  {
+    title: "CareConnect",
+    description:
+      "Adapt IT hackathon project: a donation-matching platform that connects donors with people in need. I designed and built the front-end layout with the team.",
+    tags: ["Java", "Android Studio", "Figma"],
+    github: "https://github.com/Nathi006/CareConnect",
+    year: "2025",
+  },
 ];
 
 export const experience = [
-    {
-    role: "Wits Computer Science and Applied Mathematics (CSAM) Student Council",
-    company: "Wits University",
-    period: "Nov 2025 – Nov 2026",
-    description:
-      "I serve as the secretary of the CSAM student council where i provide administrative support by managing meeting records, coordinating communication between the school and the council, organising council activities and maintaining accurate documentation while supporting effective student representation and leadership",
-  },
   {
-    role: "Private Tutor",
-    company: "NK Tutoring Services",
-    period: " feb 2026 – present",
-    description:
-      "I deliver personalized tutoring sessions for computer science students, simplifying complex concepts, supporting coursework, and enhancing students’ programming and analytical skills.",
-  },
-  {
-    role: "Wits Promaths Society Tutor",
-    company: "Wits University",
-    period: "Feb 2025 – Nov 2025",
-    description:
-      "I tutored first year Promaths society CS students in their introductory computer science modules. Offering academic support and ensuring that they develop their problem solving and coding skills.",
+    role: "Academic Tutor",
+    org: "University of the Witwatersrand",
+    location: "Johannesburg",
+    period: "Feb 2026 – Nov 2026",
+    points: [
+      "Taught first-year students in Introduction to Data Structures and Algorithms (COMS1017A/COMS1021A).",
+      "Helped students debug their code and reason step by step through algorithmic problems.",
+    ],
   },
 ];
 
-export const education = [
+export const leadership = [
   {
-    degree: "BSc Computer Science",
-    school: "University of the Witwatersrand",
-    period: "2024 – Present",
-    note: "Third year. Relevant coursework: Parallel Computing, Machine Learning, Data Structures & Algorithms, Analysis of Algorithms, Computer Networks, Linear Algebra, Applied Mathematics.",
+    role: "Secretary",
+    org: "Wits Coding & Digital Innovation Society",
+    period: "Nov 2026 – Present",
+    points: [
+      "Keep executive minutes, manage society correspondence and coordinate logistics for coding events.",
+    ],
+  },
+  {
+    role: "Secretary",
+    org: "Computer Science & Applied Mathematics Student Council, Wits",
+    period: "Nov 2025 – Nov 2026",
+    points: [
+      "Kept council minutes and records and handled communication between students and the school.",
+    ],
+  },
+];
+
+export const skills = [
+  { group: "Languages", items: ["JavaScript", "C++", "Python", "C", "SQL"] },
+  { group: "Front end", items: ["React", "Vite", "Next.js", "Tailwind CSS", "HTML", "CSS"] },
+  {
+    group: "Back end & data",
+    items: ["Node.js", "Express.js", "REST APIs", "Flask", "PostgreSQL", "Supabase", "Prisma ORM", "SQLite"],
+  },
+  {
+    group: "Cloud & tools",
+    items: ["Git", "GitHub Actions", "Docker", "Azure", "Vercel", "Render", "Auth0", "Jest"],
+  },
+  {
+    group: "Practices",
+    items: [
+      "Agile / Scrum",
+      "Git Flow",
+      "Code Review",
+      "Role-Based Access Control",
+      "Parallel Programming (MPI, OpenMP)",
+    ],
   },
 ];
