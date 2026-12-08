@@ -52,8 +52,8 @@ export const projects = [
       },
     ],
     stack: ["React", "Express.js", "PostgreSQL", "Prisma", "Auth0", "Zod", "Tailwind CSS"],
-    github: null,
-    live: null,
+    github: "https://github.com/inf-loopers/Toodle",
+    live: "https://toodle-neon.vercel.app/",
   },
   {
     id: "unisquare",
