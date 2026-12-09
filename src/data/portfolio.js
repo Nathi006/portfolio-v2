@@ -1,6 +1,10 @@
 import profile from "../assets/profile2.jpg";
-import toodlePreview from "../assets/previews/toodle.webp";
-import unisquarePreview from "../assets/previews/unisquare.webp";
+import toodleSignIn from "../assets/previews/toodle.webp";
+import toodleDashboard from "../assets/previews/toodle-dashboard.webp";
+import toodleCourses from "../assets/previews/toodle-courses.webp";
+import unisquareHome from "../assets/previews/unisquare.webp";
+import unisquareMarketplace from "../assets/previews/unisquare-marketplace.webp";
+import unisquareMessages from "../assets/previews/unisquare-messages.webp";
 
 export const personal = {
   name: "Nkosinathi Khumalo",
@@ -56,7 +60,12 @@ export const projects = [
     stack: ["React", "Express.js", "PostgreSQL", "Prisma", "Auth0", "Zod", "Tailwind CSS"],
     github: "https://github.com/inf-loopers/Toodle",
     live: "https://toodle-neon.vercel.app/",
-    preview: toodlePreview,
+    // Screens shown in the project's browser-frame gallery, in order.
+    previews: [
+      { src: toodleSignIn, label: "Landing page" },
+      { src: toodleDashboard, label: "Tutor dashboard" },
+      { src: toodleCourses, label: "Courses" },
+    ],
   },
   {
     id: "unisquare",
@@ -78,7 +87,11 @@ export const projects = [
     stack: ["React", "Express.js", "Supabase", "Jest", "GitHub Actions", "Azure"],
     github: "https://github.com/Dev-astators/campus-marketplace",
     live: "https://nice-water-0d3098403.1.azurestaticapps.net/",
-    preview: unisquarePreview,
+    previews: [
+      { src: unisquareHome, label: "Landing page" },
+      { src: unisquareMarketplace, label: "Marketplace" },
+      { src: unisquareMessages, label: "Messages" },
+    ],
   },
 ];
 
