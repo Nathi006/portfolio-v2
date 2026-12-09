@@ -1,4 +1,6 @@
 import profile from "../assets/profile2.jpg";
+import toodlePreview from "../assets/previews/toodle.webp";
+import unisquarePreview from "../assets/previews/unisquare.webp";
 
 export const personal = {
   name: "Nkosinathi Khumalo",
@@ -54,6 +56,7 @@ export const projects = [
     stack: ["React", "Express.js", "PostgreSQL", "Prisma", "Auth0", "Zod", "Tailwind CSS"],
     github: "https://github.com/inf-loopers/Toodle",
     live: "https://toodle-neon.vercel.app/",
+    preview: toodlePreview,
   },
   {
     id: "unisquare",
@@ -75,6 +78,7 @@ export const projects = [
     stack: ["React", "Express.js", "Supabase", "Jest", "GitHub Actions", "Azure"],
     github: "https://github.com/Dev-astators/campus-marketplace",
     live: "https://nice-water-0d3098403.1.azurestaticapps.net/",
+    preview: unisquarePreview,
   },
 ];
 
